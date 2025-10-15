@@ -1,12 +1,21 @@
 const Note = require('../models/Note');
 
 exports.list = async () => {
-  return await Note.find().sort({ createdAt: -1 });
+  try{
+    return await Note.find().sort({ createdAt: -1 });
+  }catch(e){
+    throw e;
+  }
+  
 };
 
 exports.create = async (payload) => {
-  const note = new Note(payload);
-  return await note.save();
+  try{
+    const note = new Note(payload);
+    return await note.save();
+  }catch(e){
+    throw e;
+  } 
 };
 
 exports.update = async (id, changes, user) => {
